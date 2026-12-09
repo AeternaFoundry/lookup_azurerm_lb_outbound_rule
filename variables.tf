@@ -4,11 +4,17 @@ Map of lb_outbound_rule_lookup, attributes below
 Required:
     - loadbalancer_id
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     loadbalancer_id = string
     name            = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
