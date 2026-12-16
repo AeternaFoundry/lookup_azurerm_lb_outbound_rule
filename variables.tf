@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_outbound_rule_lookup : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.loadbalancer_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
